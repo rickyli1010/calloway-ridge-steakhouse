@@ -1,0 +1,9 @@
+// Cloudflare serves the built site from dist/ as static files, with no Worker code.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "calloway-ridge-steakhouse",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist"
+  }
+}

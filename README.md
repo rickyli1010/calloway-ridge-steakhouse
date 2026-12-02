@@ -9,8 +9,8 @@ its name, address, menu and prices are made up. Needs the Node version in `.nvmr
 | `npm run dev` | Live preview at http://localhost:4321/ |
 | `npm test` | Tests for the opening hours |
 | `npm run build` | Builds into `dist/` |
-| `npm run preview` | Serves the built site at http://localhost:4321/calloway-ridge-steakhouse/ |
-| `npm run deploy` | Tests, builds, and publishes `dist/` to the `gh-pages` branch |
+| `npm run preview` | Serves the built site at http://localhost:4321/ |
+| `npm run deploy` | Tests, builds, and publishes to Cloudflare |
 
 ## Editing
 
@@ -20,9 +20,16 @@ the build.
 
 ## Hosting
 
-It is set up for GitHub Pages, at https://rickyli1010.github.io/calloway-ridge-steakhouse/. For a
-domain or host of its own, change `site` and set `base` to `'/'` in `astro.config.mjs`,
-and publish `dist/`.
+Cloudflare Workers serves it as static files, set up in `wrangler.jsonc`. Each push to
+`main` builds and deploys it, with these settings in Cloudflare:
+
+| Setting | Value |
+| --- | --- |
+| Build command | `npm run build` |
+| Deploy command | `npx wrangler deploy` |
+| Preview command | `npx wrangler versions upload` |
+
+`npm run deploy` does the same from this computer, after `npx wrangler login`.
 
 ## Photographs
 

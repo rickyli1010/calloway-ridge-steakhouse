@@ -1,11 +1,6 @@
 import { defineConfig, passthroughImageService } from 'astro/config';
 
 export default defineConfig({
-  // Where the site is published. On a domain of its own, base is '/'.
-  site: 'https://rickyli1010.github.io',
-  base: '/calloway-ridge-steakhouse/',
-  // GitHub Pages skips folders that start with an underscore, such as the default "_astro".
-  build: { assets: 'assets' },
   // Keeps the spaces between words and links exactly as written.
   compressHTML: false,
   // The photos are already resized and compressed.
