@@ -49,13 +49,13 @@ deploys it, with these settings in Cloudflare:
 
 | Setting | Value |
 | --- | --- |
-| Build command | `npm run build` |
+| Build command | `npm test && npm run build` |
 | Deploy command | `npx wrangler deploy` |
 | Preview command | `npx wrangler versions upload` |
 | Root directory | empty |
 
-Cloudflare's build does not run the tests, so run `npm test` before pushing.
-`npm run deploy` runs them, and needs `npx wrangler login` once.
+A failing test stops the build, and the live site stays as it was. `npm run deploy` does
+the same from this computer, and needs `npx wrangler login` once.
 
 ## Photographs
 
