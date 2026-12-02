@@ -1,0 +1,10 @@
+{
+  "seatingEvery": 30,
+  "lastSeatingBeforeClose": 60,
+  "week": [
+    { "days": [1] },
+    { "days": [2, 3, 4], "open": "17:00", "close": "21:30" },
+    { "days": [5, 6], "open": "17:00", "close": "22:30" },
+    { "days": [0], "open": "16:00", "close": "21:00" }
+  ]
+}

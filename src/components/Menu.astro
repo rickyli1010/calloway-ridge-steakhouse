@@ -1,0 +1,24 @@
+---
+import menu from '../data/menu.json';
+import Course from './Course.astro';
+---
+
+<section class="menu" id="menu" aria-labelledby="menu-title">
+  <div class="container">
+    <h2 id="menu-title">Dinner</h2>
+    <div class="menu__card">
+      <Course id="begin" course={menu.begin} small />
+      <Course id="fire" course={menu.fire} />
+      <div class="menu__stack">
+        <Course id="kitchen" course={menu.kitchen} small />
+        <Course id="side" course={menu.side} small />
+      </div>
+      <Course id="finish" course={menu.finish} small />
+      <Course id="pour" course={menu.pour} small />
+    </div>
+    <p class="menu__note">
+      Prices are in US dollars. Dishes marked v are vegetarian, and gf are made without gluten. Please tell us about any allergy.
+      Dishes marked * are served raw or can be cooked to order. Eating raw or undercooked meat or egg raises the risk of foodborne illness.
+    </p>
+  </div>
+</section>

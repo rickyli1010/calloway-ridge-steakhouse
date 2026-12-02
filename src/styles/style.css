@@ -1,0 +1,787 @@
+/* Hallmark · shape: Photographic · genre: atmospheric · theme: Kiln (deal 3/3), restyled for a fine dining room at the owner's request: brass for ember, square corners, EB Garamond for Geist · job: book · draw: bd468b, swapped throughout
+ * hero: Poster · nav: edge-aligned, the name always centered · footer: colophon block · imagery: photographs 4, Wikimedia Commons, warm · signature: the restaurant's name over a candlelit pour · kiln: brass
+ * axes: dark/high-contrast-serif/warm · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S4 R5 V4 · weakest: S, the first version read as an app; removed the booking bar, pills, tabs and slider */
+/* Hallmark · answered F15 · the gaps are the printed card, the fields and the footer, each its own measure, not repeated sections */
+/* Hallmark · waive 59 · the story and the dining room meet edge to edge, every other gap is 144px or more · the two photographs form one checkerboard, so a gap would break the figure */
+@import url('./tokens.css');
+@import url('./base.css');
+
+[data-slot] > img {
+  filter: sepia(0.16) saturate(0.9) contrast(1.04) brightness(0.9);
+}
+
+html {
+  scroll-padding-top: 79px;
+}
+
+body {
+  font-size: var(--text-body);
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3 {
+  font-variant-numeric: lining-nums;
+  line-height: 1.06;
+}
+
+h2 {
+  font-size: var(--text-display-s);
+}
+
+main:focus {
+  outline: none;
+}
+
+.skip {
+  position: absolute;
+  top: calc(-1 * var(--space-3xl));
+  left: var(--space-md);
+  z-index: var(--z-toast);
+  padding: var(--space-xs) var(--space-md);
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.skip:focus-visible {
+  top: var(--space-md);
+}
+
+/* Controls */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 var(--space-xl);
+  border: var(--rule-hair) solid var(--color-accent);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-body);
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-long) var(--ease-out),
+    color var(--dur-long) var(--ease-out);
+}
+
+.btn--line {
+  background: transparent;
+  color: var(--color-ink);
+}
+
+.btn--primary,
+.btn--line:hover {
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+
+.btn--primary:hover {
+  background: var(--color-focus);
+}
+
+.btn--small {
+  min-height: 44px;
+  padding: 0 var(--space-lg);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 4px;
+}
+
+.btn:disabled,
+select:disabled,
+input:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration-color: var(--color-accent);
+  text-underline-offset: 0.35em;
+}
+
+.link:hover {
+  color: var(--color-accent);
+}
+
+/* Notice and header */
+
+.sample {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 var(--space-md);
+  padding: var(--space-xs) var(--gutter);
+  color: var(--color-muted);
+  font-size: var(--text-label);
+}
+
+.head {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky-nav);
+  background: var(--color-paper);
+}
+
+.head__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  min-height: 80px;
+}
+
+.head__nav {
+  display: flex;
+  gap: var(--space-xl);
+}
+
+.head__nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.head__nav a:hover {
+  color: var(--color-accent);
+}
+
+.head .btn {
+  justify-self: end;
+}
+
+.wordmark {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  letter-spacing: var(--tracking-display);
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+/* Hero. The photo hangs off the left so the pour leaves the dark side for the name. */
+
+.hero {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: clamp(34rem, calc(100svh - 120px), 64rem);
+}
+
+.hero__frame {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+}
+
+.hero__photo[data-slot] {
+  position: absolute;
+  inset: 0 auto 0 -12%;
+  width: 100%;
+  margin: 0;
+  /* Keeps the photo under the fade when it has no animation or mask. */
+  isolation: isolate;
+  background: none;
+  mask-image: linear-gradient(to left, transparent, var(--color-ink) 30%);
+  animation: settle 2.4s var(--ease-out) both;
+}
+
+.hero__photo > img {
+  object-position: 50% 38%;
+}
+
+.hero__frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, var(--color-paper), transparent 28%, transparent 82%, var(--color-paper));
+}
+
+.hero__row {
+  position: relative;
+  z-index: 2;
+}
+
+.hero__text {
+  display: grid;
+  gap: var(--space-lg);
+  width: 44%;
+  margin-left: auto;
+  animation: arrive 1.2s var(--ease-out) both;
+}
+
+.hero h1 {
+  max-width: 8ch;
+  font-size: var(--text-name);
+  line-height: 0.94;
+}
+
+.hero .lead {
+  max-width: 26ch;
+  color: var(--color-ink-2);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-md) var(--space-xl);
+  margin-top: var(--space-md);
+}
+
+@keyframes settle {
+  from {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0.01;
+    transform: translateY(8px);
+  }
+}
+
+/* One sentence about the kitchen */
+
+.creed {
+  padding-block: var(--section-gap-l);
+}
+
+.creed__line {
+  max-width: 26ch;
+  margin-inline: auto;
+  font-family: var(--font-display);
+  font-size: var(--text-display-s);
+  line-height: 1.16;
+  letter-spacing: -0.01em;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* Keeps a hyphenated word on one line. */
+.whole {
+  white-space: nowrap;
+}
+
+/* The steak, with nothing beside it */
+
+.steak {
+  aspect-ratio: 21 / 9;
+  width: 100%;
+  max-height: 88svh;
+  margin: 0;
+}
+
+.steak > img {
+  object-position: 50% 44%;
+}
+
+/* Menu, set like a printed card */
+
+.menu {
+  padding-block: var(--section-gap-l) var(--section-gap);
+  background: var(--color-paper-2);
+}
+
+.menu h2 {
+  max-width: none;
+  text-align: center;
+}
+
+.menu__card {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2xl) var(--space-3xl);
+  max-width: 72rem;
+  margin: var(--space-2xl) auto 0;
+}
+
+.menu h3 {
+  max-width: none;
+  padding-bottom: var(--space-sm);
+  border-bottom: var(--rule-hair) solid var(--color-accent);
+  color: var(--color-accent);
+  font-family: var(--font-body);
+  font-size: var(--text-lead);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.course--begin {
+  grid-column: 1 / -1;
+}
+
+.course--begin .dishes {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--space-3xl);
+}
+
+.menu__stack {
+  display: grid;
+  gap: var(--space-2xl);
+  align-content: start;
+}
+
+.dishes {
+  display: grid;
+  row-gap: var(--space-xl);
+  margin: var(--space-lg) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dishes--small {
+  row-gap: var(--space-md);
+}
+
+.dishes li {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0 var(--space-lg);
+}
+
+.dishes .dish {
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: var(--text-dish);
+  letter-spacing: -0.01em;
+  line-height: 1.06;
+}
+
+.dishes--small .dish {
+  font-family: var(--font-body);
+  font-size: var(--text-lead);
+  letter-spacing: 0;
+  line-height: 1.3;
+}
+
+.dishes p {
+  color: var(--color-muted);
+}
+
+.dishes .price {
+  color: var(--color-ink);
+  font-size: var(--text-lead);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.mark {
+  padding-left: var(--space-2xs);
+  color: var(--color-accent);
+  font-family: var(--font-body);
+  font-size: var(--text-label);
+  letter-spacing: 0;
+}
+
+.sauces {
+  margin-top: var(--space-xl);
+  padding-top: var(--space-md);
+  border-top: var(--rule-hair) solid var(--color-rule);
+  color: var(--color-ink-2);
+}
+
+.sauces strong {
+  color: var(--color-accent);
+  font-weight: 400;
+}
+
+.menu__note {
+  max-width: 72ch;
+  margin: var(--space-3xl) auto 0;
+  color: var(--color-muted);
+  font-size: var(--text-label);
+  font-variant-numeric: lining-nums;
+  text-align: center;
+}
+
+/* The story. With the dining room below, the photos form a checkerboard. */
+
+.story {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.story__photo {
+  min-height: min(52rem, 92svh);
+  margin: 0;
+}
+
+/* The kitchen was photographed in blue light. */
+.story__photo > img {
+  object-position: 62% 50%;
+  filter: sepia(0.62) saturate(0.9) hue-rotate(-8deg) contrast(1.06) brightness(0.8);
+}
+
+.story__text {
+  display: grid;
+  gap: var(--space-lg);
+  align-self: center;
+  max-width: 44rem;
+  padding: var(--space-2xl) var(--gutter) var(--space-2xl) var(--space-3xl);
+}
+
+.story__text p {
+  max-width: 34ch;
+  color: var(--color-ink-2);
+  font-size: var(--text-lead);
+}
+
+/* Hours and the room */
+
+.visit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.visit__photo {
+  min-height: min(56rem, 100svh);
+  margin: 0;
+}
+
+/* The room was photographed by day. */
+.visit__photo > img {
+  object-position: 50% 62%;
+  filter: sepia(0.35) saturate(0.85) contrast(1.12) brightness(0.62);
+}
+
+.visit__text {
+  align-self: center;
+  justify-self: end;
+  width: 100%;
+  max-width: 44rem;
+  padding: var(--space-2xl) var(--space-3xl) var(--space-2xl) var(--gutter);
+}
+
+.visit address {
+  margin-top: var(--space-lg);
+  font-size: var(--text-lead);
+  font-style: normal;
+  font-variant-numeric: lining-nums;
+}
+
+.visit address a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration-color: var(--color-accent);
+}
+
+.week {
+  width: 100%;
+  margin-top: var(--space-xl);
+  border-collapse: collapse;
+}
+
+.week th,
+.week td {
+  padding-block: var(--space-md);
+  border-top: var(--rule-hair) solid var(--color-rule);
+  font-size: var(--text-lead);
+  font-weight: 400;
+  font-variant-numeric: lining-nums tabular-nums;
+  text-align: left;
+}
+
+.week td {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.week .is-today > * {
+  color: var(--color-accent);
+}
+
+.visit__park {
+  margin-top: var(--space-lg);
+  color: var(--color-muted);
+}
+
+/* Reservation */
+
+.reserve {
+  padding-block: var(--section-gap-l);
+}
+
+.reserve__row {
+  display: grid;
+  gap: var(--space-2xl);
+}
+
+.reserve h2 {
+  max-width: none;
+  text-align: center;
+}
+
+.book {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--space-lg) var(--space-xl);
+  width: 100%;
+  max-width: 68rem;
+  margin-inline: auto;
+}
+
+.field {
+  display: grid;
+  grid-column: span 2;
+}
+
+.field--name,
+.field--email {
+  grid-column: span 3;
+}
+
+.field label {
+  color: var(--color-muted);
+}
+
+.field input,
+.field select {
+  width: 100%;
+  min-width: 0;
+  min-height: 52px;
+  padding: 0;
+  background-color: transparent;
+  border: 0;
+  border-bottom: var(--rule-hair) solid var(--color-muted);
+  border-radius: 0;
+  color: var(--color-ink);
+  font-size: var(--text-lead);
+  font-variant-numeric: lining-nums;
+}
+
+.field select {
+  appearance: none;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--color-muted) 50%),
+    linear-gradient(-45deg, transparent 50%, var(--color-muted) 50%);
+  background-position: right 5px center, right center;
+  background-repeat: no-repeat;
+  background-size: 5px 5px;
+}
+
+.field option {
+  background-color: var(--color-paper-2);
+}
+
+.field input::-webkit-calendar-picker-indicator:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 4px;
+}
+
+.field input:hover,
+.field select:hover {
+  border-bottom-color: var(--color-accent);
+}
+
+.field input:active,
+.field select:active {
+  border-bottom-color: var(--color-ink);
+}
+
+.field input[aria-invalid='true'] {
+  border-bottom-color: var(--color-error);
+}
+
+.error {
+  min-height: calc(1lh + var(--space-2xs));
+  padding-top: var(--space-2xs);
+  color: var(--color-error);
+  font-size: var(--text-label);
+}
+
+.book__send {
+  display: grid;
+  grid-column: 1 / -1;
+  justify-items: center;
+  gap: var(--space-lg);
+}
+
+.book__status {
+  max-width: 52ch;
+  min-height: 2lh;
+  text-wrap: balance;
+  color: var(--color-muted);
+  font-variant-numeric: lining-nums;
+  text-align: center;
+}
+
+/* Footer */
+
+.foot__row {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--space-2xl);
+  padding-block: var(--space-2xl);
+}
+
+.foot {
+  background: var(--color-paper-2);
+}
+
+.foot__mark {
+  font-family: var(--font-display);
+  font-size: var(--text-section);
+  line-height: 1.06;
+  letter-spacing: var(--tracking-display);
+}
+
+.foot__text {
+  display: grid;
+  gap: var(--space-md);
+  max-width: 62ch;
+}
+
+.foot__credits {
+  color: var(--color-muted);
+  font-size: var(--text-label);
+}
+
+@media (max-width: 60rem) {
+  html {
+    scroll-padding-top: 63px;
+  }
+
+  .head__row {
+    min-height: 64px;
+  }
+
+  .head__nav .head__wide {
+    display: none;
+  }
+
+  .wordmark {
+    font-size: var(--text-lg);
+  }
+
+  .btn--small {
+    padding: 0 var(--space-md);
+  }
+
+  .hero {
+    align-items: end;
+    min-height: min(46rem, calc(100svh - 120px));
+  }
+
+  .hero__photo[data-slot] {
+    inset: 0 0 32%;
+    width: auto;
+    mask-image: none;
+  }
+
+  .hero__photo > img {
+    object-position: 43% 50%;
+  }
+
+  .hero__frame::after {
+    inset: 0 0 31%;
+    background: linear-gradient(to bottom, var(--color-paper), transparent 20%, transparent 40%, var(--color-paper) 92%);
+  }
+
+  .hero__row {
+    padding-bottom: var(--space-xl);
+  }
+
+  .hero__text {
+    gap: var(--space-md);
+    width: auto;
+  }
+
+  .story,
+  .visit,
+  .menu__card,
+  .foot__row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .menu__card {
+    gap: var(--space-2xl);
+  }
+
+  .course--begin .dishes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .steak,
+  .story__photo,
+  .visit__photo {
+    aspect-ratio: 5 / 4;
+    min-height: 0;
+  }
+
+  .visit__photo {
+    order: -1;
+  }
+
+  .story__text,
+  .visit__text {
+    justify-self: stretch;
+    max-width: none;
+    padding: var(--space-2xl) var(--gutter);
+  }
+
+  .foot__row {
+    gap: var(--space-lg);
+  }
+}
+
+@media (max-width: 40rem) {
+  .field,
+  .field--name,
+  .field--email {
+    grid-column: 1 / -1;
+  }
+
+  .book {
+    row-gap: var(--space-2xs);
+  }
+
+  /* Every field leaves the same room for a message, so none of them moves. */
+  .field:not(:has(.error)) {
+    padding-bottom: calc(var(--space-2xs) + var(--text-label) * 1.5);
+  }
+
+  .book .btn {
+    width: 100%;
+  }
+}
+
+/* The hero links to the menu too. */
+@media (max-width: 22rem) {
+  .head__nav a {
+    display: none;
+  }
+
+  .btn--small {
+    padding: 0 var(--space-xs);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__photo[data-slot],
+  .hero__text {
+    animation: none;
+  }
+
+  .btn:active {
+    transform: none;
+  }
+}

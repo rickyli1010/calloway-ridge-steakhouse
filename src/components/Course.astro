@@ -1,0 +1,13 @@
+---
+import Dish from './Dish.astro';
+
+const { id, course, small } = Astro.props;
+---
+
+<section class={`course--${id}`} aria-labelledby={`menu-${id}`}>
+  <h3 id={`menu-${id}`}>{course.title}</h3>
+  <ul class:list={['dishes', small && 'dishes--small']}>
+    {course.dishes.map((dish) => <Dish dish={dish} />)}
+  </ul>
+  {course.sauces && <p class="sauces"><strong>Choose a sauce:</strong> {course.sauces}</p>}
+</section>

@@ -1,0 +1,28 @@
+---
+// A photo in the sizes found in assets/photos, named such as "pour-1280.webp".
+const { class: className, name, widths, src, sizes, slotName, slotAlt, alt, priority } = Astro.props;
+
+const photos = import.meta.glob('../assets/photos/*.webp', { eager: true, import: 'default' });
+
+const find = (width) => {
+  const photo = photos[`../assets/photos/${name}-${width}.webp`];
+  if (!photo) throw new Error(`Missing photo: ${name}-${width}.webp`);
+  return photo;
+};
+
+const main = find(src);
+const srcset = widths.map((width) => `${find(width).src} ${width}w`).join(', ');
+---
+
+<figure class={className} data-slot={slotName} data-alt={slotAlt}>
+  <img
+    src={main.src}
+    srcset={srcset}
+    sizes={sizes}
+    width={main.width}
+    height={main.height}
+    alt={alt}
+    loading={priority ? undefined : 'lazy'}
+    fetchpriority={priority ? 'high' : undefined}
+  />
+</figure>

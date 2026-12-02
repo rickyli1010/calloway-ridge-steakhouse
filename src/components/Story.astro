@@ -1,0 +1,21 @@
+---
+import Photo from './Photo.astro';
+---
+
+<section class="story" id="story" aria-labelledby="story-title">
+  <Photo
+    class="story__photo"
+    name="kitchen"
+    widths={[1280, 2000]}
+    src={2000}
+    sizes="(min-width: 60rem) 90vw, 130vw"
+    slotName="kitchen"
+    slotAlt="Plating in the kitchen during service"
+    alt="Two cooks’ hands finishing plates along a dark kitchen pass"
+  />
+  <div class="story__text">
+    <h2 id="story-title">It started with the wood</h2>
+    <p>Mesquite burns hot and slow, and it doesn’t forgive. We built the grill first, from brick and iron, and then built a dining room around it.</p>
+    <p>There are no gas burners behind the pass. Every steak is cooked over coals we light by hand each afternoon.</p>
+  </div>
+</section>

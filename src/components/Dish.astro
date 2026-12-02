@@ -1,0 +1,23 @@
+---
+const { dish } = Astro.props;
+
+const meanings = { v: 'Vegetarian', gf: 'Made without gluten' };
+
+const marks = (dish.marks ?? []).map((mark) => {
+  const meaning = meanings[mark];
+  if (!meaning) throw new Error(`menu.json: "${dish.name}" has an unknown mark, "${mark}"`);
+  return { mark, meaning };
+});
+
+if (!dish.name || typeof dish.price !== 'number') {
+  throw new Error(`menu.json: "${dish.name}" needs a name and a price`);
+}
+---
+
+<li>
+  <p class="dish">{dish.name}{dish.raw && '*'}{marks.map(({ mark, meaning }) => (
+    <Fragment>{' '}<span class="mark" title={meaning}><span aria-hidden="true">{mark}</span><span class="visually-hidden">, {meaning.toLowerCase()}</span></span></Fragment>
+  ))}</p>
+  <p class="price">{dish.price}</p>
+  {dish.detail && <p>{dish.detail}</p>}
+</li>

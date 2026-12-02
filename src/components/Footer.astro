@@ -1,0 +1,25 @@
+---
+import restaurant from '../data/restaurant.json';
+import site from '../data/site.json';
+---
+
+<footer class="foot">
+  <div class="container foot__row">
+    <p class="foot__mark">{restaurant.name}</p>
+    <div class="foot__text">
+      <p>
+        Calloway Ridge is an invented restaurant. Its name, address, menu and prices are made up.
+        <a href={site.portfolio}>Ricky Li</a> designed and built this site to show what a restaurant’s could look like.
+      </p>
+      <p class="foot__credits" data-credits>
+        Photographs from Wikimedia Commons, resized and toned:
+        <a href="https://commons.wikimedia.org/wiki/File:Pouring_wine_into_a_decanter.jpg">wine</a> by suksim, and
+        <a href="https://commons.wikimedia.org/wiki/File:Delicious_steak_served_with_fresh_greens_and_pomegranate.jpg">steak</a> and
+        <a href="https://commons.wikimedia.org/wiki/File:Tables_are_set_in_a_restaurant_with_wine_bottles_on_display_in_the_background.jpg">dining room</a>
+        by Shixart1985, under
+        <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>;
+        <a href="https://commons.wikimedia.org/wiki/File:Gourmet_Chef_(Unsplash).jpg">kitchen</a> by Fabrizio Magoni, CC0.
+      </p>
+    </div>
+  </div>
+</footer>

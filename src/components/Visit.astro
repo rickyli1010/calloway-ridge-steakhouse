@@ -1,0 +1,40 @@
+---
+import Photo from './Photo.astro';
+import hours from '../data/hours.json';
+import restaurant from '../data/restaurant.json';
+import { daysLabel, hoursLabel } from '../lib/hours.js';
+---
+
+<section class="visit" id="visit" aria-labelledby="visit-title">
+  <div class="visit__text">
+    <h2 id="visit-title">The dining room</h2>
+    <address>
+      <p>{restaurant.address}</p>
+      <p><a href={restaurant.phone.href}>{restaurant.phone.label}</a></p>
+    </address>
+    <table class="week">
+      <caption class="visually-hidden">Opening hours</caption>
+      <tbody>
+        {
+          hours.week.map((row) => (
+            <tr data-days={row.days.join(' ')}>
+              <th scope="row">{daysLabel(row.days)}</th>
+              <td>{hoursLabel(row)}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+    <p class="visit__park">{restaurant.access}</p>
+  </div>
+  <Photo
+    class="visit__photo"
+    name="room"
+    widths={[960, 1600]}
+    src={1600}
+    sizes="(min-width: 60rem) 50vw, 100vw"
+    slotName="room"
+    slotAlt="The dining room before service"
+    alt="Tables laid for dinner in front of a wall of wine"
+  />
+</section>

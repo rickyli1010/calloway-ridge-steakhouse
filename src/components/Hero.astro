@@ -1,0 +1,30 @@
+---
+import Photo from './Photo.astro';
+import restaurant from '../data/restaurant.json';
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__frame">
+    <Photo
+      class="hero__photo"
+      name="pour"
+      widths={[1280, 1920, 2560]}
+      src={1920}
+      sizes="(min-width: 60rem) 100vw, 200vw"
+      slotName="hero"
+      slotAlt="Wine being decanted at the table"
+      alt="Red wine poured from a bottle into a decanter by candlelight"
+      priority
+    />
+  </div>
+  <div class="container hero__row">
+    <div class="hero__text">
+      <h1 id="hero-title">{restaurant.name}</h1>
+      <p class="lead">Beef, salt and a mesquite fire <br />in Prescott, Arizona.</p>
+      <p class="hero__actions">
+        <a class="btn btn--line" href="#reserve">Reserve a table</a>
+        <a class="link" href="#menu">See the menu</a>
+      </p>
+    </div>
+  </div>
+</section>

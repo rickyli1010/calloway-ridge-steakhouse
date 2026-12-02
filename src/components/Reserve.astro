@@ -1,0 +1,53 @@
+---
+const guests = ['One', 'Two', 'Three', 'Four', 'Five', 'Six'];
+---
+
+<section class="reserve" id="reserve" aria-labelledby="reserve-title">
+  <div class="container reserve__row">
+    <h2 id="reserve-title">Reserve a table</h2>
+    {/* The fields have no names and the button starts disabled, so nothing can
+        be submitted without the script. */}
+    <form class="book" id="book" data-endpoint="" novalidate>
+      <div class="field">
+        <label for="party">Guests</label>
+        <select id="party">
+          {
+            guests.map((word, index) => (
+              <option value={index + 1} selected={word === 'Two'}>{word}</option>
+            ))
+          }
+        </select>
+      </div>
+      <div class="field">
+        <label for="date">Date</label>
+        <input id="date" type="date" required aria-describedby="date-error" />
+        <p class="error" id="date-error"></p>
+      </div>
+      <div class="field">
+        <label for="time">Time</label>
+        <select id="time">
+          <option value="19:00">7:00 pm</option>
+        </select>
+      </div>
+      <div class="field field--name">
+        <label for="name">Name</label>
+        <input id="name" type="text" autocomplete="name" required aria-describedby="name-error" />
+        <p class="error" id="name-error"></p>
+      </div>
+      <div class="field field--email">
+        <label for="email">Email</label>
+        <input id="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="email-error" />
+        <p class="error" id="email-error"></p>
+      </div>
+      <div class="book__send">
+        <button class="btn btn--primary" type="submit" disabled>Request this table</button>
+        <p class="book__status" role="status">This is a demonstration form. Nothing you type is sent or saved.</p>
+        <noscript><p>The form needs JavaScript.</p></noscript>
+      </div>
+    </form>
+  </div>
+</section>
+
+<script>
+  import '../scripts/reserve.js';
+</script>

@@ -1,0 +1,60 @@
+{
+  "begin": {
+    "title": "To begin",
+    "dishes": [
+      { "name": "Steak tartare", "price": 21, "detail": "Cured yolk, grilled bread", "raw": true },
+      { "name": "Roasted bone marrow", "price": 19, "detail": "Parsley, lemon, coarse salt", "marks": ["gf"] },
+      { "name": "Smoked trout", "price": 18, "detail": "Pickled onion, rye toast" },
+      { "name": "Little gem", "price": 15, "detail": "Buttermilk, pecans, blue cheese", "marks": ["v", "gf"] },
+      { "name": "White bean soup", "price": 13, "detail": "Rosemary oil", "marks": ["v", "gf"] },
+      { "name": "Blistered peppers", "price": 14, "detail": "Goat cheese, mesquite honey", "marks": ["v", "gf"] }
+    ]
+  },
+  "fire": {
+    "title": "From the fire",
+    "dishes": [
+      { "name": "Bone-in ribeye", "price": 74, "detail": "Twenty-two ounces, dry aged", "marks": ["gf"], "raw": true },
+      { "name": "New York strip", "price": 58, "detail": "Fourteen ounces, dry aged", "marks": ["gf"], "raw": true },
+      { "name": "Filet", "price": 62, "detail": "Eight ounces, brown butter", "marks": ["gf"], "raw": true },
+      { "name": "Hanger", "price": 44, "detail": "Ten ounces, charred green onion", "marks": ["gf"], "raw": true },
+      { "name": "T-bone for two", "price": 138, "detail": "Carved at the table, pomegranate", "marks": ["gf"], "raw": true }
+    ],
+    "sauces": "marrow butter, smoked chile, horseradish cream, or black garlic and shallot."
+  },
+  "kitchen": {
+    "title": "From the kitchen",
+    "dishes": [
+      { "name": "Leg of lamb", "price": 52, "detail": "Juniper, roasted figs", "marks": ["gf"], "raw": true },
+      { "name": "Rainbow trout", "price": 38, "detail": "Almonds, brown butter", "marks": ["gf"] },
+      { "name": "Half chicken", "price": 34, "detail": "Cooked over coals, charred lemon", "marks": ["gf"] },
+      { "name": "Winter squash", "price": 28, "detail": "Farro, sage, aged gouda", "marks": ["v"] }
+    ]
+  },
+  "side": {
+    "title": "Alongside",
+    "dishes": [
+      { "name": "Beef fat potatoes", "price": 12, "marks": ["gf"] },
+      { "name": "Creamed chard", "price": 13, "marks": ["v"] },
+      { "name": "Charred carrots, cumin", "price": 12, "marks": ["v", "gf"] },
+      { "name": "Skillet cornbread", "price": 10, "marks": ["v"] }
+    ]
+  },
+  "finish": {
+    "title": "To finish",
+    "dishes": [
+      { "name": "Mesquite honey tart", "price": 13, "marks": ["v"] },
+      { "name": "Olive oil chocolate cake", "price": 14, "marks": ["v"] },
+      { "name": "Prickly pear sorbet", "price": 9, "marks": ["v", "gf"] },
+      { "name": "Cheese, quince, walnuts", "price": 18, "marks": ["v"] }
+    ]
+  },
+  "pour": {
+    "title": "To drink",
+    "dishes": [
+      { "name": "Ridge old fashioned", "price": 16 },
+      { "name": "Dry martini", "price": 15 },
+      { "name": "Arizona syrah, the glass", "price": 14 },
+      { "name": "Prickly pear soda", "price": 8 }
+    ]
+  }
+}
